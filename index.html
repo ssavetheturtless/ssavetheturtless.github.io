@@ -220,6 +220,12 @@
       /* ── label-maker tape ────────────────────────
          Embossed Dymo label: dark tape, light letters, each one struck a
          little unevenly. The per-letter classes below carry the variation. */
+      .tape-row {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -16px;
+      }
       .tape {
         position: relative;
         display: inline-block;
@@ -380,8 +386,7 @@
         </nav>
       </section>
 
-      <div class="rail" aria-hidden="true"></div>
-      <div class="col">
+      <div class="tape-row">
         <a class="tape" href="https://infinitespace.elsinore.co/" target="_blank" rel="noopener noreferrer" aria-label="ssavetheturtless — Infinite Space">
           <span aria-hidden="true"><i class="v3">s</i><i class="v1">s</i><i class="v2">a</i><i class="v1">v</i><i class="v5">e</i><i class="v1">t</i><i class="v4">h</i><i class="v2">e</i><i class="v1">t</i><i class="v6">u</i><i class="v2">r</i><i class="v1">t</i><i class="v4">l</i><i class="v1">e</i><i class="v2">s</i><i class="v3">s</i></span>
         </a>
