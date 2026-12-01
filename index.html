@@ -2,436 +2,463 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
-    <meta name="viewport" content="width=device-width, initial-scale-1.0" />
     <title>Ryan Lee</title>
-    
-    <!-- Fonts -->
+    <meta name="description" content="Ryan Lee — stories and production at Story Co.; applied research at [ sīc ] Studio and Elsinore Data Company." />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS (via CDN for static usage) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              mono: ['"Cutive Mono"', 'monospace'],
-            },
-          },
-        },
+    <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --paper: #f4f2ed;
+        --card: #fbfaf7;
+        --card-back: #faf8f4;
+        --ink: #15130f;
+        --ink-soft: #26221b;
+        --muted: #6b6256;
+        --label: #8d8475;
+        --rule: #e4ded1;
+        --rule-strong: #ded7c8;
+        --underline: #b9b0a0;
+        --underline-soft: #cdc5b5;
+        --mono: 'Cutive Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --serif: 'Spectral', 'Hoefler Text', Georgia, serif;
       }
-    </script>
-  <link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-[#f4f2ed] text-black font-mono min-h-screen flex flex-col justify-start p-6 sm:p-12 md:px-16 md:pb-16 md:pt-[15vh] relative">
-      
-      <main class="max-w-3xl w-full md:ml-[10%] lg:ml-[16.67%] pt-12 md:pt-0">
-        <h1 class="text-xl mb-10 tracking-tight max-w-xl">
-          Ryan Lee
-        </h1>
 
-        <div class="space-y-3 text-sm sm:text-base leading-relaxed tracking-tight mb-8 max-w-xl">
-          <p>
-            Stories and production at
-            <a 
-              href="https://www.story.inc/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="underline decoration-1 underline-offset-2 hover:text-gray-500 transition-colors"
-            >
-              Story Co.
-            </a>
-          </p>
-          <p>
-            Applied research at
-            <a 
-              href="https://www.sicstudio.org/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="underline decoration-1 underline-offset-2 hover:text-gray-500 transition-colors"
-            >
-              [ sīc ] Studio
-            </a>
-            and
-            <a 
-              href="https://elsinore.co/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="underline decoration-1 underline-offset-2 hover:text-gray-500 transition-colors"
-            >
-              Elsinore Data Company
-            </a>
-            .
-          </p>
-          <p>Previously lived and worked in a refugee settlement on the Thai-Burma border region and did finances for the Public International Law & Policy Group.</p>
-          <p>From DC → BC, Boston → Burma. Now in SF for some reason. </p>
-        </div>
+      *, *::before, *::after { box-sizing: border-box; }
 
-        <div class="bg-white border border-[#e6e2d8] rounded-xl p-5 sm:p-6 mb-10 text-stone-800 text-sm sm:text-base leading-relaxed shadow-[0_2px_8px_-4px_rgba(0,0,0,0.05)]">
-          <p class="mb-4">
-            <span class="font-bold text-black mr-2">ON MY MIND:</span>
-            Currently thinking a lot about global data disparities and how the data deficit of emerging economies may be impeding growth prospects.
-          </p>
-          <p>
-            In other words, how do we close that data gap?
-          </p>
-        </div>
+      html { -webkit-text-size-adjust: 100%; }
 
-        <div class="mt-12 mb-8 text-sm sm:text-base max-w-xl">
-          <div class="space-y-0">
-            <button id="projects-toggle" class="uppercase hover:text-gray-500 transition-colors cursor-pointer flex items-center">
-              <span id="projects-icon" class="mr-2 transition-all duration-300" style="transform: rotate(-90deg);">
-                <svg id="projects-icon-svg" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 2 L4 4 L6 2" />
-                </svg>
-              </span>
-              PROJECTS
-            </button>
-            
-            <div id="projects-list" class="overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0;">
-              <div class="pl-6 mt-2 relative" id="projects-list-inner">
-                <!-- Vertical line that extends to bottom of container -->
-                <div id="projects-vertical-line" class="absolute left-2 top-0 bg-gray-300" style="width: 1px;"></div>
-                
-                <div class="space-y-0 pb-2">
-                  <div class="relative pl-6" style="margin-top: 0;">
-                    <div class="flex items-center" style="min-height: 1.5rem;">
-                      <!-- Horizontal branch for first item -->
-                      <div class="absolute left-2 top-[0.75rem] w-4 h-px bg-gray-300"></div>
-                      <button id="kinfolk-toggle" class="hover:text-gray-500 transition-colors cursor-pointer text-left bg-transparent border-none p-0 font-mono text-sm sm:text-base">Kinfolk Scientific</button>
-                    </div>
-                    <div id="kinfolk-description" class="overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; margin-top: 0;">
-                      <div class="pl-4 pr-0 mt-2 mb-4" style="max-width: 36rem;">
-                        <p class="text-[#8b7d6b]" style="font-size: calc(0.875rem - 2px); line-height: 1.5;">Kinfolk Scientific is a project that explores the relationship between science and society. It tracks old wives' tales and how they are proven by science over time. It's a fun intersection of anthropology and modern science — hoping to prove your grandma right!</p>
-                        <a href="https://kinfolkscientific.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 bg-black text-white px-2 py-0.5 font-mono" style="font-size: calc(0.75rem - 2px);">>_visit site</a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="relative pl-6" style="margin-top: 0;">
-                    <div class="flex items-center" style="min-height: 1.5rem;">
-                      <!-- Horizontal branch for second item -->
-                      <div class="absolute left-2 top-[0.75rem] w-4 h-px bg-gray-300"></div>
-                      <button id="myanmar-toggle" class="hover:text-gray-500 transition-colors cursor-pointer text-left bg-transparent border-none p-0 font-mono text-sm sm:text-base">Myanmar Monitor</button>
-                    </div>
-                    <div id="myanmar-description" class="overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; margin-top: 0;">
-                      <div class="pl-4 pr-0 mt-2 mb-4" style="max-width: 36rem;">
-                        <p class="text-[#8b7d6b]" style="font-size: calc(0.875rem - 2px); line-height: 1.5;">The Myanmar Monitor is a project that monitors the situation in Myanmar since the 2021 coup. There are some great initiatives that are pushing live updates of on the ground developments; this is a personal skills development project to create live data pipelines from social media sources and traditional media APIs.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="relative pl-6" style="margin-top: 0;">
-                    <div class="flex items-center" style="min-height: 1.5rem;">
-                      <!-- Horizontal branch for last item -->
-                      <div class="absolute left-2 top-[0.75rem] w-4 h-px bg-gray-300"></div>
-                      <button id="ithaca-toggle" class="hover:text-gray-500 transition-colors cursor-pointer text-left bg-transparent border-none p-0 font-mono text-sm sm:text-base">Nostos Library</button>
-                    </div>
-                    <div id="ithaca-description" class="overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; margin-top: 0;">
-                      <div class="pl-4 pr-0 mt-2 mb-4" style="max-width: 36rem;">
-                        <p class="text-[#8b7d6b]" style="font-size: calc(0.875rem - 2px); line-height: 1.5;">Nostos Library is a reader-first platform for The Great Books. While there are many ways to get a copy of The Great Books, this project puts the digital reading experience first. Discussions and conversation is also a critical part of the reading experience. But, with the many translations and editions, the line/paragraph numbers can get out of hand — leaving you and your reading group on different pages, on multiple levels. Nostos Library hopes to make the experience of finding passages and comparing texts and thought seamless.</p>
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--serif);
+        padding: 104px 40px 120px;
+        min-height: 100vh;
+      }
 
-                        <p class="text-[#8b7d6b] mt-2" style="font-size: calc(0.875rem - 2px); line-height: 1.5;">With this, there will also be a web app with a more visual component to the story, helping readers new to these texts throughout the story. With the newest film adaptation of "The Odyssey" coming out later this year, hopefully this will welcome more people to the original text letting them confidently say, "The book was better," or perhaps, "This was as good a reading the book"!
-                        </p>
-                        <a href="https://nostoslibrary.org/" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 bg-black text-white px-2 py-0.5 font-mono" style="font-size: calc(0.75rem - 2px);">>_visit site</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <button id="writing-toggle" class="uppercase hover:text-gray-500 transition-colors cursor-pointer flex items-center mt-4">
-              <span id="writing-icon" class="mr-2 transition-all duration-300" style="transform: rotate(-90deg);">
-                <svg id="writing-icon-svg" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 2 L4 4 L6 2" />
-                </svg>
-              </span>
-              WRITING
-            </button>
-            
-            <div id="writing-list" class="overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0;">
-              <div class="pl-6 mt-2 relative" id="writing-list-inner">
-                <div id="writing-vertical-line" class="absolute left-2 top-0 bg-gray-300" style="width: 1px;"></div>
-                
-                <div class="space-y-0 pb-2">
-                  <div class="relative pl-6 flex items-center" style="min-height: 1.5rem;">
-                    <div class="absolute left-2 top-[0.75rem] w-4 h-px bg-gray-300"></div>
-                    <span class="italic text-gray-600">Frequently staring at a blank Word doc. Please be patient.</span>
-                  </div>
-                  <div class="relative pl-6" style="margin-top: 0;">
-                    <div class="flex items-start" style="min-height: 1.5rem;">
-                      <div class="absolute left-2 top-[0.75rem] w-4 h-px bg-gray-300"></div>
-                      <div class="pb-3">
-                        <a
-                          href="https://elsinore.co/seal-and-print/preface"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="underline decoration-1 underline-offset-2 hover:text-gray-500 transition-colors"
-                        >
-                          Preface
-                        </a>
-                        <p class="text-[#8b7d6b] mt-1" style="font-size: calc(0.875rem - 2px); line-height: 1.5;">
-                          An introduction to Seal & Print, our literary dispatches of ethnographic research
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="relative pl-6" style="margin-top: 0;">
-                    <div class="flex items-start" style="min-height: 1.5rem;">
-                      <div class="absolute left-2 top-[0.75rem] w-4 h-px bg-gray-300"></div>
-                      <div class="pb-2">
-                        <a
-                          href="https://elsinore.co/seal-and-print/pax-industries"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="underline decoration-1 underline-offset-2 hover:text-gray-500 transition-colors"
-                        >
-                          Pax Industries
-                        </a>
-                        <p class="text-[#8b7d6b] mt-1" style="font-size: calc(0.875rem - 2px); line-height: 1.5;">
-                          Why Stability Was Always Worth $19.97 Trillion — And How We Finally Start Paying for It
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      .shell {
+        max-width: 880px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1fr);
+        column-gap: 40px;
+        row-gap: 56px;
+      }
 
-        <div class="mt-12 text-sm sm:text-base max-w-xl">
-          <nav class="flex items-center space-x-2">
-            <a href="https://x.com/rdlee210" target="_blank" rel="noopener noreferrer" class="underline decoration-1 underline-offset-2 hover:text-gray-500 transition-colors">twitter</a>
-            <span class="text-gray-300">|</span>
-            <a href="https://www.linkedin.com/in/ryan-d-lee-a12893104/" target="_blank" rel="noopener noreferrer" class="underline decoration-1 underline-offset-2 hover:text-gray-500 transition-colors">linkedin</a>
-            <span class="text-gray-300">|</span>
-            <a href="https://www.instagram.com/rdlee210/" target="_blank" rel="noopener noreferrer" class="underline decoration-1 underline-offset-2 hover:text-gray-500 transition-colors">instagram</a>
-          </nav>
+      .rail {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--label);
+        padding-top: 7px;
+      }
+
+      .col { min-width: 0; max-width: 62ch; }
+      .col--wide { max-width: none; }
+
+      .mono { font-family: var(--mono); }
+
+      h1 {
+        font-family: var(--mono);
+        font-size: 20px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+
+      .bio { margin-top: 22px; font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
+      .bio p { margin: 0 0 14px; }
+      .bio p:last-child { margin: 0; color: var(--muted); }
+
+      a.ln {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--underline);
+        transition: text-decoration-color 160ms ease, color 160ms ease;
+      }
+      a.ln:hover { text-decoration-color: var(--ink); color: #4a4336; }
+
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+      /* ── notecard deck ───────────────────────────── */
+      .deck { position: relative; }
+      .deck-layer {
+        position: absolute;
+        inset: 0;
+        background: var(--card-back);
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+      }
+      .deck-layer--2 { transform: rotate(-1.1deg) translate(-4px, 4px); }
+      .deck-layer--1 { transform: rotate(0.7deg) translate(4px, 2px); }
+      .deck[data-single="true"] .deck-layer { display: none; }
+
+      .card {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--rule-strong);
+        border-radius: 2px;
+        padding: 26px 28px;
+        min-height: 132px;
+      }
+      .card-head {
+        display: flex;
+        justify-content: flex-end;
+        align-items: baseline;
+        gap: 16px;
+        min-height: 12px;
+        margin-bottom: 14px;
+      }
+      .card-date { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--label); }
+      .card p { margin: 0 0 12px; font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
+      .card p:last-child { margin: 0; }
+      .card p.aside { font-style: italic; color: var(--muted); }
+
+      .deckbar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 16px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--label);
+      }
+      .deckbar[hidden] { display: none; }
+      .deckbtn {
+        font: inherit;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background: none;
+        border: 0;
+        padding: 6px 0;
+        cursor: pointer;
+        color: var(--label);
+        transition: color 160ms ease;
+      }
+      .deckbtn:hover { color: var(--ink); }
+      .deckdots { display: flex; gap: 6px; margin-left: auto; }
+      .dot { width: 5px; height: 5px; border-radius: 50%; background: #d7cfc0; }
+      .dot.on { background: var(--ink); }
+
+      /* ── index ───────────────────────────────────── */
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        border-bottom: 1px solid var(--rule-strong);
+        padding-bottom: 12px;
+        margin-bottom: 4px;
+      }
+      .tab {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background: none;
+        border: 0;
+        padding: 0 0 4px;
+        cursor: pointer;
+        color: var(--label);
+        border-bottom: 1px solid transparent;
+        margin-bottom: -13px;
+        transition: color 160ms ease;
+      }
+      .tab:hover { color: var(--ink); }
+      .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+      .row {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr) auto;
+        column-gap: 20px;
+        align-items: baseline;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--rule);
+        text-decoration: none;
+        color: inherit;
+      }
+      .row:hover .rt { text-decoration-color: var(--ink); }
+      .rd { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--label); }
+      .rt {
+        font-size: 19px;
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+        text-decoration-color: var(--underline-soft);
+        transition: text-decoration-color 160ms ease;
+      }
+      .row--static .rt { text-decoration: none; }
+      .rdek { font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--muted); margin: 5px 0 0; max-width: 52ch; }
+      .tag {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--label);
+        border: 1px solid var(--rule-strong);
+        padding: 3px 7px;
+        white-space: nowrap;
+      }
+      .count { margin: 18px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--label); }
+
+      nav.elsewhere { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; }
+      nav.elsewhere span { color: #c6bdab; padding: 0 10px; }
+
+      .badge {
+        position: fixed;
+        right: 32px;
+        bottom: 32px;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 6px 10px;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-decoration: none;
+        transition: transform 200ms ease;
+        z-index: 50;
+      }
+      .badge:hover { transform: scale(1.04); }
+
+      @media (max-width: 760px) {
+        body { padding: 64px 20px 96px; }
+        .shell { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+        .rail { padding-top: 0; }
+        .rail:empty { display: none; }
+        .row { grid-template-columns: minmax(0, 1fr) auto; }
+        .rd { grid-column: 1 / -1; margin-bottom: 6px; }
+        .rd:empty { display: none; }
+        .badge { right: 20px; bottom: 20px; font-size: 11px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="shell">
+
+      <div class="rail" aria-hidden="true"></div>
+      <main class="col">
+        <h1>Ryan Lee</h1>
+        <div class="bio">
+          <p>Stories at <a class="ln" href="https://www.story.inc/" target="_blank" rel="noopener noreferrer">Story Co.</a></p>
+          <p>Applied research at <a class="ln" href="https://www.sicstudio.org/" target="_blank" rel="noopener noreferrer">[ sīc ] Studio</a> and <a class="ln" href="https://elsinore.co/" target="_blank" rel="noopener noreferrer">Elsinore Data Company</a>.</p>
+          <p>Previously lived and worked in a refugee settlement on the Thai–Burma border region, and did finances for the Public International Law &amp; Policy Group.</p>
+          <p><em>From DC → BC, Boston → Burma. Now in SF for some reason.</em></p>
         </div>
       </main>
 
-      <a
-        href="https://infinitespace.elsinore.co/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 bg-black text-white px-2 py-1 font-mono text-xs sm:text-sm tracking-widest hover:scale-105 transition-transform duration-200 z-50 select-none shadow-sm"
-        aria-label="Link to Infinite Space"
-      >
-        ssavetheturtless
-      </a>
+      <h2 class="rail" id="on-my-mind">On my mind</h2>
+      <section class="col" aria-labelledby="on-my-mind">
+        <!-- Cards live in the CARDS array at the bottom of this file. Add one and the
+             deck controls appear on their own. -->
+        <div class="deck" id="deck" data-single="true">
+          <div class="deck-layer deck-layer--2" aria-hidden="true"></div>
+          <div class="deck-layer deck-layer--1" aria-hidden="true"></div>
+          <div class="card">
+            <div class="card-head"><span class="card-date" id="card-date"></span></div>
+            <div id="card-body" aria-live="polite">
+              <p>Currently thinking a lot about global data disparities, and how the data deficit of emerging economies may be impeding growth prospects.</p>
+              <p class="aside">In other words, how do we close that data gap?</p>
+            </div>
+          </div>
+        </div>
+        <div class="deckbar" id="deckbar" hidden>
+          <button type="button" class="deckbtn" id="card-prev" aria-label="Previous card">← prev</button>
+          <button type="button" class="deckbtn" id="card-next" aria-label="Next card">next →</button>
+          <span aria-hidden="true" style="color: #c6bdab;">/</span>
+          <button type="button" class="deckbtn" id="card-shuffle">shuffle</button>
+          <span class="deckdots" id="card-dots" aria-hidden="true"></span>
+        </div>
+      </section>
 
-  <script type="module" src="/index.tsx"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Projects toggle
-      const projectsToggle = document.getElementById('projects-toggle');
-      const projectsList = document.getElementById('projects-list');
-      const projectsIcon = document.getElementById('projects-icon');
-      const projectsIconSvg = document.getElementById('projects-icon-svg');
-      let projectsOpen = false;
+      <h2 class="rail" id="index">Index</h2>
+      <section class="col col--wide" aria-labelledby="index">
+        <div class="tabs" role="tablist" aria-label="Index">
+          <button type="button" class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true">Projects</button>
+          <button type="button" class="tab" role="tab" id="tab-writing" aria-controls="panel-writing" aria-selected="false">Writing</button>
+        </div>
 
-      projectsToggle.addEventListener('click', function() {
-        projectsOpen = !projectsOpen;
-        
-        if (projectsOpen) {
-          // Temporarily remove max-height restriction to measure content
-          projectsList.style.maxHeight = 'none';
-          const height = projectsList.scrollHeight;
-          projectsList.style.maxHeight = '0';
-          
-          // Use requestAnimationFrame to ensure smooth transition
-          requestAnimationFrame(function() {
-            projectsList.style.maxHeight = height + 'px';
-            projectsList.style.opacity = '1';
-            projectsIcon.style.transform = 'rotate(0deg)';
-            projectsIconSvg.setAttribute('fill', 'currentColor');
-            // Update vertical line height after opening
-            setTimeout(updateProjectsListHeight, 50);
-          });
-        } else {
-          const currentHeight = projectsList.scrollHeight;
-          projectsList.style.maxHeight = currentHeight + 'px';
-          requestAnimationFrame(function() {
-            projectsList.style.maxHeight = '0';
-            projectsList.style.opacity = '0';
-            projectsIcon.style.transform = 'rotate(-90deg)';
-            projectsIconSvg.setAttribute('fill', 'none');
+        <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+          <a class="row" href="https://kinfolkscientific.com/" target="_blank" rel="noopener noreferrer">
+            <span class="rd">Ongoing</span>
+            <span>
+              <span class="rt">Kinfolk Scientific</span>
+              <p class="rdek">Tracking old wives' tales and how science proves them out over time — anthropology meets modern science.</p>
+            </span>
+            <span class="tag">Site</span>
+          </a>
+          <a class="row" href="https://nostoslibrary.org/" target="_blank" rel="noopener noreferrer">
+            <span class="rd">Ongoing</span>
+            <span>
+              <span class="rt">Nostos Library</span>
+              <p class="rdek">A reader-first platform for the Great Books, built to make passages and translations line up.</p>
+            </span>
+            <span class="tag">Site</span>
+          </a>
+          <div class="row row--static">
+            <span class="rd">Ongoing</span>
+            <span>
+              <span class="rt">Myanmar Monitor</span>
+              <p class="rdek">Live data pipelines from social and traditional media, following the situation since the 2021 coup.</p>
+            </span>
+            <span class="tag">In progress</span>
+          </div>
+          <p class="count">3 entries</p>
+        </div>
+
+        <div id="panel-writing" role="tabpanel" aria-labelledby="tab-writing" hidden>
+          <a class="row" href="https://elsinore.co/seal-and-print/preface" target="_blank" rel="noopener noreferrer">
+            <span class="rd"></span>
+            <span>
+              <span class="rt">Preface</span>
+              <p class="rdek">An introduction to Seal &amp; Print, our literary dispatches of ethnographic research</p>
+            </span>
+            <span class="tag">Essay</span>
+          </a>
+          <a class="row" href="https://elsinore.co/seal-and-print/pax-industries" target="_blank" rel="noopener noreferrer">
+            <span class="rd"></span>
+            <span>
+              <span class="rt">Pax Industries</span>
+              <p class="rdek">Why stability was always worth $19.97 trillion — and how we finally start paying for it</p>
+            </span>
+            <span class="tag">Essay</span>
+          </a>
+          <p class="count">2 entries</p>
+        </div>
+      </section>
+
+      <h2 class="rail" id="elsewhere">Elsewhere</h2>
+      <section class="col" aria-labelledby="elsewhere">
+        <nav class="elsewhere">
+          <a class="ln" href="https://x.com/rdlee210" target="_blank" rel="noopener noreferrer">twitter</a>
+          <span aria-hidden="true">·</span>
+          <a class="ln" href="https://www.linkedin.com/in/ryan-d-lee-a12893104/" target="_blank" rel="noopener noreferrer">linkedin</a>
+          <span aria-hidden="true">·</span>
+          <a class="ln" href="https://www.instagram.com/rdlee210/" target="_blank" rel="noopener noreferrer">instagram</a>
+        </nav>
+      </section>
+
+    </div>
+
+    <a class="badge" href="https://infinitespace.elsinore.co/" target="_blank" rel="noopener noreferrer" aria-label="Infinite Space">ssavetheturtless</a>
+
+    <script>
+      /* ───────────────────────────────────────────────
+         ON MY MIND — the notecard deck.
+
+         Add a card: push another object onto CARDS.
+           date:  short stamp, top-right of the card ('' to hide it)
+           body:  first paragraph
+           aside: the italic line underneath ('' to omit)
+         With one card the deck renders flat and the controls stay hidden.
+         ─────────────────────────────────────────────── */
+      const CARDS = [
+        {
+          date: '',
+          body: 'Currently thinking a lot about global data disparities, and how the data deficit of emerging economies may be impeding growth prospects.',
+          aside: 'In other words, how do we close that data gap?'
+        }
+      ];
+
+      (function deck() {
+        const deckEl = document.getElementById('deck');
+        const bar = document.getElementById('deckbar');
+        const dateEl = document.getElementById('card-date');
+        const bodyEl = document.getElementById('card-body');
+        const dotsEl = document.getElementById('card-dots');
+        if (!deckEl || CARDS.length === 0) return;
+
+        let i = 0;
+        const many = CARDS.length > 1;
+        deckEl.dataset.single = many ? 'false' : 'true';
+        bar.hidden = !many;
+
+        if (many) {
+          CARDS.forEach(function () {
+            const d = document.createElement('span');
+            d.className = 'dot';
+            dotsEl.appendChild(d);
           });
         }
-      });
 
-      // Writing toggle
-      const writingToggle = document.getElementById('writing-toggle');
-      const writingList = document.getElementById('writing-list');
-      const writingIcon = document.getElementById('writing-icon');
-      const writingIconSvg = document.getElementById('writing-icon-svg');
-      const writingListInner = document.getElementById('writing-list-inner');
-      const writingVerticalLine = document.getElementById('writing-vertical-line');
-      let writingOpen = false;
-
-      function updateWritingListHeight() {
-        if (writingOpen && writingListInner && writingVerticalLine) {
-          const containerHeight = writingListInner.scrollHeight;
-          const lastItem = writingListInner.querySelector('.space-y-0 > div:last-child');
-          const lastItemHeightPx = lastItem ? lastItem.scrollHeight : 24;
-          const branchOffsetPx = 0.75 * 16;
-          writingVerticalLine.style.height = (containerHeight - lastItemHeightPx + branchOffsetPx) + 'px';
-        }
-      }
-
-      writingToggle.addEventListener('click', function() {
-        writingOpen = !writingOpen;
-        
-        if (writingOpen) {
-          // Temporarily remove max-height restriction to measure content
-          writingList.style.maxHeight = 'none';
-          const height = writingList.scrollHeight;
-          writingList.style.maxHeight = '0';
-          
-          // Use requestAnimationFrame to ensure smooth transition
-          requestAnimationFrame(function() {
-            writingList.style.maxHeight = height + 'px';
-            writingList.style.opacity = '1';
-            writingIcon.style.transform = 'rotate(0deg)';
-            writingIconSvg.setAttribute('fill', 'currentColor');
-            setTimeout(updateWritingListHeight, 50);
-          });
-        } else {
-          const currentHeight = writingList.scrollHeight;
-          writingList.style.maxHeight = currentHeight + 'px';
-          requestAnimationFrame(function() {
-            writingList.style.maxHeight = '0';
-            writingList.style.opacity = '0';
-            writingIcon.style.transform = 'rotate(-90deg)';
-            writingIconSvg.setAttribute('fill', 'none');
-          });
-        }
-      });
-
-      // Function to update projects list height and vertical line
-      const projectsListInner = document.getElementById('projects-list-inner');
-      const projectsVerticalLine = document.getElementById('projects-vertical-line');
-      
-      function updateProjectsListHeight() {
-        if (projectsOpen) {
-          projectsList.style.maxHeight = 'none';
-          const newHeight = projectsList.scrollHeight;
-          projectsList.style.maxHeight = newHeight + 'px';
-          
-          // Update vertical line height to extend to bottom of container
-          if (projectsListInner && projectsVerticalLine) {
-            const containerHeight = projectsListInner.scrollHeight;
-            // Calculate height to stop at last item's horizontal branch (approximately 0.75rem from bottom of last item)
-            // Convert rem to px: 1rem = 16px typically
-            const lastItemHeightPx = 1.5 * 16; // 24px
-            const branchOffsetPx = 0.75 * 16; // 12px
-            projectsVerticalLine.style.height = (containerHeight - lastItemHeightPx + branchOffsetPx) + 'px';
+        function render() {
+          const c = CARDS[i];
+          dateEl.textContent = c.date || '';
+          bodyEl.innerHTML = '';
+          const p = document.createElement('p');
+          p.textContent = c.body;
+          bodyEl.appendChild(p);
+          if (c.aside) {
+            const a = document.createElement('p');
+            a.className = 'aside';
+            a.textContent = c.aside;
+            bodyEl.appendChild(a);
+          }
+          if (many) {
+            Array.prototype.forEach.call(dotsEl.children, function (d, n) {
+              d.classList.toggle('on', n === i);
+            });
           }
         }
-      }
 
-      // Kinfolk Scientific toggle
-      const kinfolkToggle = document.getElementById('kinfolk-toggle');
-      const kinfolkDescription = document.getElementById('kinfolk-description');
-      let kinfolkOpen = false;
-
-      kinfolkToggle.addEventListener('click', function() {
-        kinfolkOpen = !kinfolkOpen;
-        
-        if (kinfolkOpen) {
-          // Temporarily remove max-height restriction to measure content
-          kinfolkDescription.style.maxHeight = 'none';
-          const height = kinfolkDescription.scrollHeight;
-          kinfolkDescription.style.maxHeight = '0';
-          
-          // Use requestAnimationFrame to ensure smooth transition
-          requestAnimationFrame(function() {
-            kinfolkDescription.style.maxHeight = height + 'px';
-            kinfolkDescription.style.opacity = '1';
-            // Update parent container height after animation completes (300ms duration)
-            setTimeout(updateProjectsListHeight, 350);
-          });
-        } else {
-          const currentHeight = kinfolkDescription.scrollHeight;
-          kinfolkDescription.style.maxHeight = currentHeight + 'px';
-          requestAnimationFrame(function() {
-            kinfolkDescription.style.maxHeight = '0';
-            kinfolkDescription.style.opacity = '0';
-            // Update parent container height after animation completes
-            setTimeout(updateProjectsListHeight, 350);
-          });
+        function go(n) {
+          i = ((n % CARDS.length) + CARDS.length) % CARDS.length;
+          render();
         }
-      });
 
-      // Myanmar Monitor toggle
-      const myanmarToggle = document.getElementById('myanmar-toggle');
-      const myanmarDescription = document.getElementById('myanmar-description');
-      let myanmarOpen = false;
+        document.getElementById('card-prev').addEventListener('click', function () { go(i - 1); });
+        document.getElementById('card-next').addEventListener('click', function () { go(i + 1); });
+        document.getElementById('card-shuffle').addEventListener('click', function () {
+          if (CARDS.length < 2) return;
+          let n = i;
+          while (n === i) { n = Math.floor(Math.random() * CARDS.length); }
+          go(n);
+        });
 
-      myanmarToggle.addEventListener('click', function() {
-        myanmarOpen = !myanmarOpen;
-        
-        if (myanmarOpen) {
-          // Temporarily remove max-height restriction to measure content
-          myanmarDescription.style.maxHeight = 'none';
-          const height = myanmarDescription.scrollHeight;
-          myanmarDescription.style.maxHeight = '0';
-          
-          // Use requestAnimationFrame to ensure smooth transition
-          requestAnimationFrame(function() {
-            myanmarDescription.style.maxHeight = height + 'px';
-            myanmarDescription.style.opacity = '1';
-            // Update parent container height after animation completes (300ms duration)
-            setTimeout(updateProjectsListHeight, 350);
+        render();
+      })();
+
+      /* ─── INDEX tabs ─────────────────────────────── */
+      (function tabs() {
+        const list = [
+          { tab: document.getElementById('tab-projects'), panel: document.getElementById('panel-projects') },
+          { tab: document.getElementById('tab-writing'), panel: document.getElementById('panel-writing') }
+        ];
+        if (list.some(function (x) { return !x.tab || !x.panel; })) return;
+
+        function select(idx, focus) {
+          list.forEach(function (x, n) {
+            const on = n === idx;
+            x.tab.setAttribute('aria-selected', on ? 'true' : 'false');
+            x.panel.hidden = !on;
           });
-        } else {
-          const currentHeight = myanmarDescription.scrollHeight;
-          myanmarDescription.style.maxHeight = currentHeight + 'px';
-          requestAnimationFrame(function() {
-            myanmarDescription.style.maxHeight = '0';
-            myanmarDescription.style.opacity = '0';
-            // Update parent container height after animation completes
-            setTimeout(updateProjectsListHeight, 350);
-          });
+          if (focus) list[idx].tab.focus();
         }
-      });
 
-      // Project Ithaca toggle
-      const ithacaToggle = document.getElementById('ithaca-toggle');
-      const ithacaDescription = document.getElementById('ithaca-description');
-      let ithacaOpen = false;
-
-      ithacaToggle.addEventListener('click', function() {
-        ithacaOpen = !ithacaOpen;
-        
-        if (ithacaOpen) {
-          // Temporarily remove max-height restriction to measure content
-          ithacaDescription.style.maxHeight = 'none';
-          const height = ithacaDescription.scrollHeight;
-          ithacaDescription.style.maxHeight = '0';
-          
-          // Use requestAnimationFrame to ensure smooth transition
-          requestAnimationFrame(function() {
-            ithacaDescription.style.maxHeight = height + 'px';
-            ithacaDescription.style.opacity = '1';
-            // Update parent container height after animation completes (300ms duration)
-            setTimeout(updateProjectsListHeight, 350);
+        list.forEach(function (x, n) {
+          x.tab.addEventListener('click', function () { select(n); });
+          x.tab.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              select((n + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length, true);
+            }
           });
-        } else {
-          const currentHeight = ithacaDescription.scrollHeight;
-          ithacaDescription.style.maxHeight = currentHeight + 'px';
-          requestAnimationFrame(function() {
-            ithacaDescription.style.maxHeight = '0';
-            ithacaDescription.style.opacity = '0';
-            // Update parent container height after animation completes
-            setTimeout(updateProjectsListHeight, 350);
-          });
-        }
-      });
-    });
-  </script>
-</body>
+        });
+      })();
+    </script>
+  </body>
 </html>
