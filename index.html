@@ -72,17 +72,18 @@
 
       .mono { font-family: var(--mono); }
 
-      /* the name sits in the left margin, level with the bio */
       .name {
-        font-family: var(--mono);
-        font-size: 26px;
+        font-family: var(--serif);
+        font-size: 30px;
         font-weight: 400;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
         color: var(--ink);
-        margin: 0;
-        padding-top: 1px;
+        margin: 0 0 24px;
       }
+
+      /* extra breathing room between the intro and On my mind */
+      .intro { margin-bottom: 28px; }
 
       .bio { font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
       .bio p { margin: 0 0 14px; }
@@ -294,8 +295,10 @@
       @media (max-width: 760px) {
         body { padding: 64px 20px 48px; }
         .shell { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
-        .name { font-size: 22px; margin-bottom: 8px; }
+        .name { font-size: 26px; margin-bottom: 18px; }
+        .intro { margin-bottom: 14px; }
         .rail { padding-top: 0; }
+        .rail:empty { display: none; }
         .site-foot { grid-template-columns: minmax(0, 1fr); row-gap: 14px; margin-top: 64px; }
         .foot-row { gap: 20px; }
         .row { grid-template-columns: minmax(0, 1fr) auto; }
@@ -313,8 +316,9 @@
   <body>
     <div class="shell">
 
-      <h1 class="name">Ryan Lee</h1>
-      <main class="col">
+      <div class="rail" aria-hidden="true"></div>
+      <main class="col intro">
+        <h1 class="name">Ryan Lee</h1>
         <div class="bio">
           <p>Stories at <a class="ln" href="https://www.story.inc/" target="_blank" rel="noopener noreferrer">Story Co.</a></p>
           <p>Applied research at <a class="ln" href="https://www.sicstudio.org/" target="_blank" rel="noopener noreferrer">[ sīc ] Studio</a> and <a class="ln" href="https://elsinore.co/" target="_blank" rel="noopener noreferrer">Elsinore Data Company</a>.</p>
@@ -331,7 +335,7 @@
           <div class="deck-layer deck-layer--2" aria-hidden="true"></div>
           <div class="deck-layer deck-layer--1" aria-hidden="true"></div>
           <div class="card">
-            <div class="card-head"><span class="card-date" id="card-date"></span></div>
+            <div class="card-head"><span class="card-date" id="card-date">Summer 2025</span></div>
             <div id="card-body" aria-live="polite">
               <p>Currently thinking a lot about global data disparities, and how the data deficit of emerging economies may be impeding growth prospects.</p>
               <p class="aside">In other words, how do we close that data gap?</p>
@@ -433,7 +437,7 @@
          ─────────────────────────────────────────────── */
       const CARDS = [
         {
-          date: '',
+          date: 'Summer 2025',
           body: 'Currently thinking a lot about global data disparities, and how the data deficit of emerging economies may be impeding growth prospects.',
           aside: 'In other words, how do we close that data gap?'
         }
