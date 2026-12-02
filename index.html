@@ -24,6 +24,7 @@
         --rule-strong: #ded7c8;
         --underline: #b9b0a0;
         --underline-soft: #cdc5b5;
+        --mark: #8a4a33;
         --mono: 'Cutive Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         --serif: 'Spectral', 'Hoefler Text', Georgia, serif;
       }
@@ -76,41 +77,25 @@
         color: #b4aa98;
       }
 
-      /* ── end mark: hairline, asterism, hairline ── */
-      .endmark {
-        grid-column: 1 / -1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 18px;
-        margin: -8px 0 -16px;
-        color: var(--label);
+      /* ── fleuron: the end mark for a post written on this site ──
+         Set it at the close of the last sentence, not on its own line:
+           …and that was that. <span class="fleuron" aria-hidden="true">&#10087;</span>
+         Fallbacks are listed because Spectral has no U+2767 of its own. */
+      .fleuron {
+        font-family: 'Hoefler Text', 'Apple Symbols', 'Segoe UI Symbol',
+                     'Noto Sans Symbols 2', Georgia, serif;
+        font-size: 0.78em;
+        color: var(--mark);
+        margin-left: 0.5em;
+        vertical-align: 0.06em;
+        user-select: none;
       }
-      .endmark span { height: 1px; width: 48px; background: currentColor; opacity: 0.55; }
 
       .col { min-width: 0; max-width: 62ch; }
       .col--wide { max-width: none; }
 
       .mono { font-family: var(--mono); }
 
-      /* ── masthead: name over a Scotch rule (thick over thin) ── */
-      .masthead {
-        position: relative;
-        grid-column: 1 / -1;
-        margin-bottom: -26px;
-        padding-bottom: 14px;
-        border-bottom: 2px solid var(--ink);
-      }
-      .masthead::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -5px;
-        height: 1px;
-        background: var(--ink);
-        opacity: 0.5;
-      }
       .name {
         font-family: var(--serif);
         font-size: 30px;
@@ -118,13 +103,18 @@
         line-height: 1.2;
         letter-spacing: -0.01em;
         color: var(--ink);
-        margin: 0;
+        margin: 0 0 24px;
       }
 
       /* extra breathing room between the intro and On my mind */
       .intro { margin-bottom: 28px; }
 
       .bio { font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
+
+      /* Old-style figures wherever Spectral is setting text: numerals sit on
+         the baseline with ascenders and descenders, as a press would set them.
+         The mono keeps its lining figures, which is what tables want. */
+      .name, .bio, .card p, .rt { font-variant-numeric: oldstyle-nums; }
       .bio p { margin: 0 0 14px; }
       .bio p:last-child { margin: 0; color: var(--muted); }
 
@@ -158,8 +148,16 @@
         background: var(--card);
         border: 1px solid var(--rule-strong);
         border-radius: 2px;
-        padding: 26px 28px;
+        padding: 30px 32px;
         min-height: 132px;
+      }
+      /* a hairline frame set in from the card's edge, like an engraved notice */
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border: 1px solid var(--rule);
+        pointer-events: none;
       }
       .card-head {
         display: flex;
@@ -367,12 +365,9 @@
   <body>
     <div class="shell">
 
-      <header class="masthead">
-        <h1 class="name">Ryan Lee</h1>
-      </header>
-
       <div class="rail" aria-hidden="true"></div>
       <main class="col intro">
+        <h1 class="name">Ryan Lee</h1>
         <div class="bio">
           <p>Stories at <a class="ln" href="https://www.story.inc/" target="_blank" rel="noopener noreferrer">Story Co.</a></p>
           <p>Applied research at <a class="ln" href="https://www.sicstudio.org/" target="_blank" rel="noopener noreferrer">[ sīc ] Studio</a> and <a class="ln" href="https://elsinore.co/" target="_blank" rel="noopener noreferrer">Elsinore Data Company</a>.</p>
@@ -460,16 +455,6 @@
         </div>
         </div>
       </section>
-
-      <div class="endmark" aria-hidden="true">
-        <span></span>
-        <svg width="26" height="12" viewBox="0 0 26 12" fill="currentColor" focusable="false">
-          <circle cx="13" cy="2.8" r="2" />
-          <circle cx="7.6" cy="9.6" r="2" />
-          <circle cx="18.4" cy="9.6" r="2" />
-        </svg>
-        <span></span>
-      </div>
 
     </div>
 
