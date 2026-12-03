@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
+
+    <!-- ① Title, description and the two <meta> lines below are per-post. -->
+    <title>[Post title] — Ryan Lee</title>
+    <meta name="description" content="[One sentence. This is what shows in a link preview.]" />
+    <meta property="og:title" content="[Post title]" />
+    <meta property="og:description" content="[One sentence.]" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./post.css">
+  </head>
+
+  <body>
+    <!-- ──────────────────────────────────────────────────────────────
+         HOW TO USE THIS FILE
+
+         1. Copy it to writing/<slug>.html and write the piece.
+         2. Fill in the head above, the byline, and the body.
+         3. Close the last sentence with the fleuron:
+              …and that was that. <span class="fleuron" aria-hidden="true">&#10087;</span>
+            One per post, at the very end of the prose. Nowhere else.
+         4. Add a row to the Writing panel in ../index.html:
+              <a class="row" href="./writing/<slug>.html">
+                <span class="rd">Mar 2026</span>
+                <span><span class="rt">[Post title]</span>
+                  <p class="rdek">[The dek, trimmed to about 52 characters a line]</p></span>
+                <span class="tag">Essay</span>
+              </a>
+         5. Delete every block below that the piece does not use, and
+            delete these instructions.
+
+         Available in the prose: h2, h3, blockquote + cite, ul/ol,
+         figure + figcaption, hr, p.lede (first line in small caps),
+         div.note (the ruled card), sup footnote links + .endnotes.
+         ────────────────────────────────────────────────────────────── -->
+
+    <div class="shell">
+
+      <!-- the rail: section mark on the left, as on the home page -->
+      <div class="rail" data-num="§"><a href="../">Ryan Lee</a></div>
+
+      <main class="col">
+        <article>
+          <header>
+            <h1 class="post-title">[Post title]</h1>
+            <p class="dek">[The dek — one line that says what the piece is for, set in italic.]</p>
+            <p class="byline">
+              Ryan&nbsp;Lee
+              <span class="sep" aria-hidden="true">·</span>
+              <time datetime="2026-01-01">January 2026</time>
+              <span class="sep" aria-hidden="true">·</span>
+              [8]&nbsp;min
+            </p>
+          </header>
+
+          <div class="prose">
+            <p class="lede">The first paragraph of the piece. Its opening line is set in small caps, so keep that line doing work worth the emphasis — a claim, not a wind-up. Everything after it sets as ordinary text.</p>
+
+            <p>An ordinary paragraph. Numerals here are old-style, so a figure like 1897 or $19.97 trillion sits in the line rather than standing above it. Links are <a class="ln" href="https://example.com">set like this</a>.</p>
+
+            <h2>A subhead</h2>
+
+            <p>Spectral at 500 for subheads, a step up from the body and no more. The hierarchy comes from the serif and mono split, not from size jumps.<sup><a href="#n1" id="r1">1</a></sup></p>
+
+            <blockquote>
+              <p>A quotation, set in italic against a hairline on the left.</p>
+              <cite>Author, <em>Title</em>, 1952</cite>
+            </blockquote>
+
+            <h3>A minor head</h3>
+
+            <p>Mono, letterspaced, uppercase — for a turn inside a section rather than a new one.</p>
+
+            <ul>
+              <li>A list item.</li>
+              <li>Another, kept short.</li>
+            </ul>
+
+            <div class="note">
+              <p>A pulled aside, in the ruled card from the home page. Use it for a caveat or a definition the argument needs but does not want to stop for.</p>
+            </div>
+
+            <figure>
+              <!-- swap the data-URI for a real path, e.g. src="./img/<file>.png" -->
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='440'%3E%3Crect width='800' height='440' fill='%23eae5da'/%3E%3C/svg%3E" alt="[Describe what the image shows, for a reader who cannot see it.]" />
+              <figcaption>A caption, in mono. Say what the figure shows and where it came from.</figcaption>
+            </figure>
+
+            <hr />
+
+            <p>The closing paragraph. The fleuron goes at the end of its last sentence, and marks the end of the piece. <span class="fleuron" aria-hidden="true">&#10087;</span></p>
+          </div>
+
+          <!-- notes, if the piece has any -->
+          <aside class="endnotes">
+            <ol>
+              <li id="n1">A note. <a class="ln" href="#r1" aria-label="Back to reference 1">↩</a></li>
+            </ol>
+          </aside>
+        </article>
+      </main>
+
+    </div>
+
+    <footer class="site-foot">
+      <div class="foot-row">
+        <nav class="elsewhere" aria-label="Elsewhere">
+          <a class="ln" href="../">index</a>
+          <span aria-hidden="true">·</span>
+          <a class="ln" href="https://x.com/rdlee210" target="_blank" rel="noopener noreferrer">twitter</a>
+          <span aria-hidden="true">·</span>
+          <a class="ln" href="https://www.linkedin.com/in/ryan-d-lee-a12893104/" target="_blank" rel="noopener noreferrer">linkedin</a>
+          <span aria-hidden="true">·</span>
+          <a class="ln" href="https://www.instagram.com/rdlee210/" target="_blank" rel="noopener noreferrer">instagram</a>
+        </nav>
+        <a class="tape" href="https://infinitespace.elsinore.co/" target="_blank" rel="noopener noreferrer" aria-label="ssavetheturtless — Infinite Space">
+          <span aria-hidden="true"><i class="v3">s</i><i class="v1">s</i><i class="v2">a</i><i class="v1">v</i><i class="v5">e</i><i class="v1">t</i><i class="v4">h</i><i class="v2">e</i><i class="v1">t</i><i class="v6">u</i><i class="v2">r</i><i class="v1">t</i><i class="v4">l</i><i class="v1">e</i><i class="v2">s</i><i class="v3">s</i></span>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
